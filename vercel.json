@@ -1,0 +1,5 @@
+﻿{
+  "installCommand": "echo skip",
+  "buildCommand": "npx vite build",
+  "outputDirectory": "dist"
+}
