@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Kalash Gautam — Interactive 3D Portfolio</title>
+  </head>
+  <body>
+    <meta property="og:title" content="Kalash Gautam — Interactive 3D Portfolio" />
+<meta property="og:description" content="Drive an RC jeep through an interactive 3D world to explore StriSethu.in, AI Safety, Multi-Agent systems, and engineering projects." />
+<meta property="og:type" content="website" />
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- White-Gold Domain Entry Flash Overlay -->
+    <div id="domain-flash" class="domain-flash"></div>
+
+    <!-- Top-Left Identity Pill (Overworld) / Exit Domain Button (Inside Dimension) -->
+    <div id="identity-pill" class="identity-pill">
+      <span class="status-dot"></span>
+      <strong>Kalash Gautam</strong>
+      <span class="role-text">AI Engineer</span>
+    </div>
+    <button id="exit-domain-btn" class="hud-btn top-left hidden">← Exit Domain</button>
+
+    <!-- Top-Right Recruiter 2D Quick View Button -->
+    <button id="toggle-2d-btn" class="hud-btn top-right">2D Quick View</button>
+
+    <!-- Zone Proximity Prompt -->
+    <div id="zone-prompt" class="zone-prompt hidden">
+      <span id="prompt-zone-name">Drive into the open gate to enter Domain</span>
+    </div>
+
+    <!-- Compact Indie-Game Bottom Chat Strip (Speaks through 3D Overhead Bubbles!) -->
+    <div id="npc-chat-bar" class="npc-chat-bar" style="display: none;">
+      <div id="npc-quick-replies" class="npc-quick-replies"></div>
+      <form id="npc-chat-form" class="npc-chat-form">
+        <input
+          id="npc-chat-input"
+          type="text"
+          placeholder="Say something to Nikhil..."
+          autocomplete="off"
+        />
+        <button type="submit" class="npc-send-btn">Send</button>
+        <button type="button" id="npc-close-btn" class="npc-close-btn" aria-label="Close">✕</button>
+      </form>
+    </div>
+
+    <!-- Interactive Exhibit Info Card (Inside a Domain Dimension) -->
+    <div id="exhibit-card" class="exhibit-card hidden">
+      <div class="exhibit-header">
+        <span id="exhibit-badge" class="badge">EXHIBIT</span>
+        <h3 id="exhibit-title">Exhibit Title</h3>
+      </div>
+      <p id="exhibit-desc" class="exhibit-desc"></p>
+      <div id="exhibit-tags" class="tags"></div>
+      <div id="exhibit-links" class="modal-actions"></div>
+    </div>
+
+    <!-- Outer Coastline Respawn Notification -->
+    <div id="water-toast" class="zone-prompt hidden">
+      Reached the coast! Returning to Central Plaza...
+    </div>
+
+    <!-- Bottom-Left Desktop Controls Guide -->
+    <div class="controls-hud">
+      <span><kbd>WASD</kbd> / <kbd>Arrows</kbd> to Drive</span>
+      <span><kbd>Space</kbd> to Hop</span>
+      <span><kbd>Shift</kbd> to Boost</span>
+      <span><kbd>R</kbd> to Reset</span>
+    </div>
+
+    <!-- Bottom-Right Live Speedometer -->
+    <div id="speedometer" class="speedometer">
+      <strong id="speed-value">0</strong> <span>km/h</span>
+    </div>
+
+    <!-- Mobile On-Screen Touch Controls -->
+    <div id="mobile-controls" class="mobile-controls">
+      <div class="touch-group">
+        <button id="btn-left" class="touch-btn" aria-label="Turn Left">◀</button>
+        <button id="btn-right" class="touch-btn" aria-label="Turn Right">▶</button>
+      </div>
+      <div class="touch-group">
+        <button id="btn-reset" class="touch-btn action" aria-label="Reset Car">↺</button>
+        <button id="btn-hop" class="touch-btn action" aria-label="Hop">▲</button>
+        <button id="btn-brake" class="touch-btn" aria-label="Brake or Reverse">▼</button>
+        <button id="btn-gas" class="touch-btn primary" aria-label="Accelerate">GAS</button>
+      </div>
+    </div>
+
+    <!-- 2D Recruiter Dashboard View Overlay -->
+    <div id="recruiter-view" class="recruiter-backdrop hidden">
+      <div class="recruiter-container">
+        <header class="recruiter-header">
+          <div>
+            <h1>Kalash Gautam</h1>
+            <p>Applied AI Engineer &amp; Full-Stack Python/FastAPI Developer</p>
+          </div>
+          <button id="return-3d-btn" class="hud-btn">Switch to 3D World</button>
+        </header>
+
+        <div class="recruiter-links-bar">
+          <a href="https://www.strisethu.in/" target="_blank" rel="noopener noreferrer" class="pill-link primary">Live Product: StriSethu.in</a>
+          <a href="https://www.linkedin.com/in/kalash-gautam/" target="_blank" rel="noopener noreferrer" class="pill-link">LinkedIn</a>
+          <a href="https://github.com/KalashGautam" target="_blank" rel="noopener noreferrer" class="pill-link">GitHub</a>
+          <a href="https://medium.com/@KalashGautam" target="_blank" rel="noopener noreferrer" class="pill-link">Medium</a>
+          <a href="mailto:kalashgautam995@gmail.com" class="pill-link">kalashgautam995@gmail.com</a>
+        </div>
+
+        <div id="recruiter-projects-grid" class="projects-grid"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
